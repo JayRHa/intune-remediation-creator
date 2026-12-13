@@ -6,6 +6,7 @@ import urllib.parse
 from datetime import datetime, timezone
 
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 from azure.identity import InteractiveBrowserCredential
 
 from modules.community_search import (
@@ -35,7 +36,10 @@ st.set_page_config(
 
 
 def _secret(name: str, default: str = "") -> str:
-    return st.secrets[name] if name in st.secrets else default
+    try:
+        return st.secrets.get(name, default)
+    except StreamlitSecretNotFoundError:
+        return default
 
 
 def _inject_styles() -> None:

@@ -27,7 +27,8 @@ Tool for creating and managing Microsoft Intune Proactive Remediation script pac
 Because many macOS Python installs are "externally managed" (PEP 668), use a virtual environment:
 
 ```bash
-cd /path/to/RemediationCreator
+git clone https://github.com/JayRHa/intune-remediation-creator.git
+cd intune-remediation-creator
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
