@@ -1,4 +1,4 @@
 streamlit==1.68.0
 azure-identity==1.27.1
-openai==3.68.0
+openai==3.72.0
 requests==2.34.2
